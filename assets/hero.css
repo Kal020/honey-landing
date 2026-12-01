@@ -2,7 +2,6 @@
    Tous les réglages d'animation sont ici ; hero.js et hero-motion.js lisent ceux dont ils ont besoin. */
 :root{
   --head:88px;                 /* hauteur de l'en-tête, que la photo recouvre */
-  --f-hero:'Playfair Display',Georgia,'Times New Roman',serif;   /* titre du hero seulement */
 
   /* courbe et entrée : départ puis durée */
   --e-hero:cubic-bezier(.22,1,.36,1);
@@ -64,10 +63,11 @@
 .hx-t{max-width:min(560px,52%)}
 .hx-eye{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .hx-eye::before{content:"";width:32px;height:1.5px;background:var(--ink)}
-.hx-t h1{font-family:var(--f-hero);font-weight:400;font-size:clamp(3rem,min(6.4vw,12vh),5.6rem);line-height:1.04;letter-spacing:-.02em}
+.hx-t h1{font-family:var(--f-title);font-weight:700;font-size:clamp(2.4rem,min(5vw,9vh),4.4rem);line-height:1.04;letter-spacing:-.03em}
 .hx-t h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;white-space:nowrap}
 .hx-t h1 .ln>span{display:block;animation:h-line var(--t-title) var(--e-hero) var(--in-title) backwards}
-.hx-t h1 .ln+.ln>span{color:var(--brown);animation-delay:calc(var(--in-title) + var(--step-title))}
+.hx-t h1 .ln+.ln>span{animation-delay:calc(var(--in-title) + var(--step-title))}
+.hx-t h1 .ln:last-child>span{color:var(--brown)}
 .hx-t .lead{font-size:1.05rem;max-width:40ch;margin-top:18px;color:#2f2723}
 .hx-t .lead span{display:inline-block;animation:h-word var(--t-lead) var(--e-hero) calc(var(--in-lead) + var(--i) * var(--step-word)) backwards}
 
@@ -138,7 +138,7 @@ html.cur-on .nav-h,html.cur-on .nav-h *,html.cur-on .hx,html.cur-on .hx *{cursor
   .hx-slide{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
   .hx-in{height:auto;margin-top:-40px;padding-top:0;padding-bottom:32px;align-items:stretch}
   .hx-t{max-width:none}
-  .hx-t h1{font-size:clamp(2.8rem,12vw,4.6rem)}
+  .hx-t h1{font-size:clamp(2.2rem,9.6vw,3.6rem)}
   .hx-ctl{flex-wrap:wrap;gap:4px 18px;margin-top:20px}
   .hx .cta{flex-wrap:wrap}
 }
