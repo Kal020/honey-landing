@@ -19,7 +19,7 @@
     return d;
   }
   var dot = layer('cur-dot', '<i></i>');
-  var ring = layer('cur-ring', '<i></i><b>Découvrir</b>');
+  var ring = layer('cur-ring', '<i></i>');
 
   /* ressort amorti */
   function spring() { return { x: 0, v: 0, to: 0 }; }
@@ -70,10 +70,7 @@
       dot.classList.add('on');
       ring.classList.add('on');
     }
-    var isPhoto = !!t.closest('.hx-link');
-    var isLink = !isPhoto && !!t.closest('a,button,summary');
-    dot.classList.toggle('is-photo', isPhoto);
-    ring.classList.toggle('is-photo', isPhoto);
+    var isLink = !!t.closest('a,button,summary');
     ring.classList.toggle('is-link', isLink);
     wake();
   }

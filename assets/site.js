@@ -105,7 +105,7 @@
   if (fid) {
     var pics = fid.querySelectorAll('.fid-st img'), ctl = fid.querySelector('.fid-ctl');
     var toggle = ctl.querySelector('[data-fid="0"]');
-    var at = 0, timer = null, running = false, visible = false, hover = false;
+    var at = 0, timer = null, running = false, visible = false;
     var place = function (n) {
       at = (n + pics.length) % pics.length;
       Array.prototype.forEach.call(pics, function (p, k) {
@@ -113,9 +113,13 @@
         p.className = d === 0 ? 'front' : d === 1 ? 'right' : d === pics.length - 1 ? 'left' : 'back';
       });
     };
+    /* dès que la section apparaît, la première photo change presque aussitôt, puis toutes les 2 s */
     var tickFid = function () {
-      clearInterval(timer);
-      timer = running && visible && !hover ? setInterval(function () { place(at + 1); }, 5000) : null;
+      clearTimeout(timer);
+      timer = null;
+      if (!running || !visible) return;
+      var next = function () { place(at + 1); timer = setTimeout(next, 2000); };
+      timer = setTimeout(next, 500);
     };
     var run = function (v) {
       running = v;
@@ -133,10 +137,8 @@
     Array.prototype.forEach.call(pics, function (p, k) {
       p.addEventListener('click', function () { if (k !== at) { place(k); run(false); } });
     });
-    fid.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; tickFid(); } });
-    fid.addEventListener('pointerleave', function () { hover = false; tickFid(); });
     if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; tickFid(); }, { threshold: 0.35 }).observe(fid);
+      new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v !== visible) { visible = v; tickFid(); } }, { threshold: 0.2 }).observe(fid);
       run(true);
     } else toggle.hidden = true;
   }

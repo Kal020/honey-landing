@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T16:20:24.821Z",
+  "generatedAt": "2026-11-27T19:13:23.660Z",
   "title": "Design System: Honey Landing",
   "extensions": {
     "colorMeta": {
@@ -141,7 +141,7 @@
       },
       "home-hero": {
         "displayName": "Home hero",
-        "purpose": "Home h1 only, Playfair Display, second line italic espresso."
+        "purpose": "Home h1 only, Archivo 700, three lines, last line espresso."
       }
     },
     "shadows": [
@@ -193,24 +193,19 @@
         "purpose": "Bare app screenshot entrance inside its tile."
       },
       {
-        "name": "problem-timer",
-        "value": "scale 0 1 to 1 1, 6s linear",
-        "purpose": "Progress line that advances the home problem tile; pauses off screen and on hover."
-      },
-      {
-        "name": "problem-swap",
-        "value": "opacity .5s, translate .7s var(--ease); from translateY(28px)",
-        "purpose": "Capture change in the problem tile."
-      },
-      {
-        "name": "ink-travel",
-        "value": "left 0 to 100%, 2.6s var(--ease) infinite",
-        "purpose": "Dot travelling along the ink tile flow line."
-      },
-      {
         "name": "fan-swap",
         "value": "transform .8s cubic-bezier(.4,2,.3,1), every 5s",
         "purpose": "Home loyalty fan of three photos."
+      },
+      {
+        "name": "journey-step",
+        "value": "text out .2s cubic-bezier(.4,0,1,1), in .4s cubic-bezier(.22,1,.36,1) after .2s; screen .5s scale 1.02 to 1",
+        "purpose": "Pinned journey step change."
+      },
+      {
+        "name": "iphone-turn",
+        "value": "rotateY -20deg to 14deg with scroll progress; float 6s",
+        "purpose": "3D iPhone of the pinned journey."
       }
     ],
     "breakpoints": [
@@ -286,14 +281,6 @@
       "css": ".ds-app{position:relative;overflow:hidden;min-height:420px;padding:32px 32px 0;background:#f7f4f1;border-radius:20px;font-family:Manrope,sans-serif;color:#5a5754} .ds-app h2{margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:2.2rem;letter-spacing:-.03em;line-height:1.1;color:#111} .ds-app p{margin:12px 0 0;max-width:30ch} .ds-scr{position:absolute;bottom:0;left:50%;margin:0 0 0 -120px;width:240px;height:240px;overflow:hidden;background:#fff;border:1px solid #e9e5e0;border-bottom:0;border-radius:18px 18px 0 0} .ds-cap{height:100%;background:linear-gradient(#fff,#f7f4f1)}"
     },
     {
-      "name": "Ink Claim Tile",
-      "kind": "card",
-      "refersTo": "tile-ink",
-      "description": "The single ink tile: a claim and a flow line with a travelling honey-tan dot.",
-      "html": "<div class=\"ds-ink\"><div><h3>Avec Honey App</h3><p>Réserve quand tu veux et reçois une réponse en moins de 30 min.</p></div><div class=\"ds-flow\"><span>Tu choisis</span><i><b></b></i><span>C’est réservé</span></div></div>",
-      "css": ".ds-ink{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:236px;padding:28px;background:#111;color:#fff;border-radius:20px;font-family:Manrope,sans-serif} .ds-ink h3{margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:1.7rem;letter-spacing:-.03em;line-height:1.1} .ds-ink p{margin:12px 0 0;max-width:34ch;color:#cfc8c1} .ds-flow{display:flex;align-items:center;gap:14px;font-family:Archivo,sans-serif;font-weight:700;font-size:.9rem} .ds-flow span{padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4)} .ds-flow span:last-child{background:#fff;color:#111;border-color:#fff} .ds-flow i{position:relative;flex:1;height:2px;background:rgba(255,255,255,.28)} .ds-flow b{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#b37b54;animation:ds-go 2.6s cubic-bezier(.16,1,.3,1) infinite} @keyframes ds-go{0%{left:0;opacity:0}12%{opacity:1}80%{opacity:1}100%{left:calc(100% - 10px);opacity:0}} @media (prefers-reduced-motion:reduce){.ds-flow b{animation:none;left:calc(50% - 5px)}}"
-    },
-    {
       "name": "Form Field",
       "kind": "input",
       "refersTo": "field",
@@ -308,13 +295,6 @@
       "description": "Fixed white pill with two equal buttons, phone widths only.",
       "html": "<div class=\"ds-dock\"><a class=\"ds-dbtn\" href=\"#\">Commencer</a><a class=\"ds-dbtn ds-dout\" href=\"#\">Ajouter mon institut</a></div>",
       "css": ".ds-dock{display:flex;gap:8px;padding:8px;background:#fff;border:1px solid #e9e5e0;border-radius:999px} .ds-dbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:999px;border:1.5px solid #111;background:#111;color:#fff;font-family:Archivo,sans-serif;font-weight:700;font-size:.88rem;letter-spacing:-.01em;text-decoration:none} .ds-dout{background:transparent;color:#111} .ds-dbtn:focus-visible{outline:2px solid #111;outline-offset:3px}"
-    },
-    {
-      "name": "Problem Questions",
-      "kind": "custom",
-      "description": "Home problem tile list: one question open at a time, with its answer and a tan progress line.",
-      "html": "<ul class=\"ds-q\"><li class=\"on\"><button type=\"button\" aria-expanded=\"true\">Combien ça coûte ?</button><p>Le prix en FC est affiché avant de choisir ta prestation.</p></li><li><button type=\"button\" aria-expanded=\"false\">Quel institut choisir ?</button></li></ul>",
-      "css": ".ds-q{list-style:none;margin:0;padding:20px 28px;background:#f7f4f1;border-radius:20px;font-family:Manrope,sans-serif} .ds-q li{position:relative;border-top:1px solid #e9e5e0} .ds-q li:first-child{border-top:0} .ds-q button{width:100%;min-height:62px;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:Archivo,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;font-size:1.2rem;color:#5a5754} .ds-q button:hover,.ds-q .on button{color:#111} .ds-q button:focus-visible{outline:2px solid #111;outline-offset:3px} .ds-q p{margin:0;padding:0 0 16px;font-size:.95rem;color:#5a5754} .ds-q .on::after{content:\"\";position:absolute;left:0;bottom:0;width:45%;height:2px;background:#b37b54}"
     },
     {
       "name": "Column Box",
