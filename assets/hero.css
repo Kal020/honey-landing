@@ -1,7 +1,7 @@
 /* Accueil : en-tête flottant et grand diaporama des prestations.
    Tous les réglages d'animation sont ici ; hero.js et hero-motion.js lisent ceux dont ils ont besoin. */
 :root{
-  --head:72px;                 /* hauteur de l'en-tête, que la photo recouvre */
+  --head:88px;                 /* hauteur de l'en-tête, que la photo recouvre */
 
   /* courbe et entrée : départ puis durée */
   --e-hero:cubic-bezier(.22,1,.36,1);
@@ -25,10 +25,10 @@
   --k-mass:.6;
 }
 
-/* ───────── en-tête : une barre blanche sur toute la largeur ───────── */
+/* ───────── en-tête : une pilule blanche posée sur la photo ───────── */
 .nav-h{display:flow-root;height:var(--head);background:transparent;border:0;pointer-events:none;animation:h-head var(--t-head) var(--e-hero) var(--in-head) backwards}
-.nav-h .wrap{pointer-events:auto;width:100%;max-width:none;min-height:var(--head);margin:0;padding:0 max(16px,calc((100% - 1180px) / 2));background:#fff;border-bottom:1px solid transparent}
-.nav-h.stuck .wrap{border-bottom-color:var(--line)}
+.nav-h .wrap{pointer-events:auto;width:min(1180px,100% - 32px);min-height:64px;margin-top:12px;padding:0 10px 0 24px;border-radius:var(--pill);background:rgba(255,255,255,.96);transition:box-shadow .4s,background-color .4s}
+.nav-h.stuck .wrap{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(17,17,17,.1)}
 .nav-h .btn.sm{min-height:var(--tap)}
 
 /* soulignement qui glisse d'un lien à l'autre */
@@ -138,7 +138,7 @@ html.cur-on .nav-h,html.cur-on .nav-h *,html.cur-on .hx,html.cur-on .hx *{cursor
   .hx .cta{flex-wrap:wrap}
 }
 @media (max-width:560px){
-  .nav-h .wrap{padding:0 12px 0 16px}
+  .nav-h .wrap{width:calc(100% - 24px);padding:0 8px 0 18px}
 }
 @media (hover:none){
   .btn:active,.hx-tab:active,.hx-pause:active,.menu summary:active{scale:.97}
@@ -169,12 +169,17 @@ html.cur-on .nav-h,html.cur-on .nav-h *,html.cur-on .hx,html.cur-on .hx *{cursor
   .hx .hx-in{margin-top:-12px}
 }
 
-/* ───────── disparition du menu : la barre remonte hors de l'écran ───────── */
-.nav-h{--t-leave:.5s}
-.nav-h .wrap{transition:translate var(--t-leave) var(--e-hero),border-color .3s}
-.nav-h.away .wrap{translate:0 -100%;pointer-events:none}
+/* ───────── disparition du menu : il se referme des deux bords vers le centre ───────── */
+.nav-h{--t-leave:.6s}
+/* le masque suit le contour de la pilule, pour que les bouts restent ronds pendant la fermeture.
+   .can-hide est posée par hero.js : sans JavaScript, rien n'est masqué. */
+.nav-h .wrap{transition:clip-path var(--t-leave) var(--e-hero),opacity .35s ease .1s,scale var(--t-leave) var(--e-hero),box-shadow .4s,background-color .4s}
+.nav-h.can-hide .wrap{clip-path:inset(0 0 0 0 round 32px)}
+.nav-h.away .wrap{clip-path:inset(0 50% 0 50% round 32px);opacity:0;scale:.94;pointer-events:none;transition:clip-path var(--t-leave) cubic-bezier(.65,0,.35,1),opacity .3s ease .25s,scale var(--t-leave) cubic-bezier(.65,0,.35,1)}
 /* au clavier, le menu revient dès qu'un de ses liens reçoit le focus */
-.nav-h.away .wrap:focus-within,.nav-h.menu-open .wrap{translate:none;pointer-events:auto}
+.nav-h.away .wrap:focus-within{clip-path:inset(0 0 0 0 round 32px);opacity:1;scale:1;pointer-events:auto}
+/* menu déroulant ouvert : il dépasse de la pilule, donc pas de masque */
+.nav-h.can-hide.menu-open .wrap{clip-path:none;transition:none}
 @media (prefers-reduced-motion:reduce){
-  .nav-h .wrap{transition:none}
+  .nav-h .wrap,.nav-h.can-hide .wrap,.nav-h.away .wrap{clip-path:none;scale:none;transition:opacity .2s}
 }
