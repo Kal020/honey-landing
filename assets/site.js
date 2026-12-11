@@ -38,26 +38,6 @@
     });
   }
 
-  /* barre d'action fixe sur téléphone : apparaît après l'ouverture, disparaît devant les appels à agir */
-  if (document.querySelector('.hero, .phead')) {
-    var dock = document.createElement('div');
-    dock.className = 'dock';
-    dock.innerHTML = '<a class="btn" href="https://honey-client.vercel.app">Commencer</a><a class="btn out" href="professionnels.html#formulaire">Ajouter mon institut</a>';
-    document.body.appendChild(dock);
-    var stops = Array.prototype.slice.call(document.querySelectorAll('.closing, .ft, form'));
-    var dockTick = false;
-    var dockUpdate = function () {
-      dockTick = false;
-      var h = window.innerHeight;
-      var hide = stops.some(function (s) { var r = s.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-      dock.classList.toggle('on', window.scrollY > 520 && !hide);
-    };
-    var dockAsk = function () { if (!dockTick) { dockTick = true; requestAnimationFrame(dockUpdate); } };
-    window.addEventListener('scroll', dockAsk, { passive: true });
-    window.addEventListener('resize', dockAsk);
-    dockUpdate();
-  }
-
   /* titres de fin écrits au clavier : [data-type] se tape lettre par lettre après le reste du titre.
      La place du texte est réservée dès le départ ; sans JavaScript ou en mouvement réduit, il reste entier. */
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
